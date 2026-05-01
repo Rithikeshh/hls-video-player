@@ -4,7 +4,7 @@
     "description": "Production-grade HLS Video Player POC with React and HLS.js",
     "private": true,
     "type": "module",
-    "homepage": "https://{username}.github.io/{repo-name}",
+    "homepage": "https://Rithikeshh.github.io/hls-video-player",
     "scripts": {
         "dev": "vite",
         "build": "vite build",
