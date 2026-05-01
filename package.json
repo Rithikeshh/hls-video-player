@@ -4,22 +4,26 @@
     "description": "Production-grade HLS Video Player POC with React and HLS.js",
     "private": true,
     "type": "module",
+    "homepage": "https://{username}.github.io/{repo-name}",
     "scripts": {
         "dev": "vite",
         "build": "vite build",
         "preview": "vite preview",
         "lint": "eslint src --ext .js,.jsx,.ts,.tsx",
-        "format": "prettier --write src/**/*.{js,jsx,css}"
+        "format": "prettier --write src/**/*.{js,jsx,css}",
+        "predeploy": "npm run build",
+        "deploy": "gh-pages -d dist"
     },
     "dependencies": {
+        "hls.js": "^1.4.10",
         "react": "^18.2.0",
-        "react-dom": "^18.2.0",
-        "hls.js": "^1.4.10"
+        "react-dom": "^18.2.0"
     },
     "devDependencies": {
         "@vitejs/plugin-react": "^4.0.0",
-        "vite": "^5.0.0",
         "eslint": "^8.50.0",
-        "prettier": "^3.0.0"
+        "gh-pages": "^6.3.0",
+        "prettier": "^3.0.0",
+        "vite": "^5.0.0"
     }
 }
