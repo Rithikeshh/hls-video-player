@@ -1,0 +1,123 @@
+/* Progress Bar Styles */
+
+.progress-bar-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0;
+}
+
+.progress-bar {
+    position: relative;
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2.5px;
+    cursor: pointer;
+    transition: height 0.2s ease;
+    overflow: visible;
+}
+
+.progress-bar:hover {
+    height: 6px;
+}
+
+.progress-buffered {
+    position: absolute;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 2.5px;
+    transition: width 0.1s linear;
+    z-index: 1;
+}
+
+.progress-current {
+    position: absolute;
+    height: 100%;
+    background: linear-gradient(90deg, #e50914, #f5a623);
+    border-radius: 2.5px;
+    transition: width 0.1s linear;
+    z-index: 2;
+}
+
+.progress-playhead {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #e50914;
+    border-radius: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.progress-bar:hover .progress-playhead {
+    opacity: 1;
+}
+
+.progress-hover-line {
+    position: absolute;
+    width: 1px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.6);
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.progress-hover-tooltip {
+    position: absolute;
+    bottom: 100%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-bottom: 8px;
+    z-index: 5;
+    pointer-events: none;
+    font-weight: 500;
+}
+
+.progress-hover-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid rgba(0, 0, 0, 0.9);
+}
+
+.progress-time-display {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    font-family: 'Courier New', monospace;
+}
+
+.time-separator {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.time-current {
+    min-width: 40px;
+    text-align: right;
+}
+
+.time-duration {
+    min-width: 40px;
+}
